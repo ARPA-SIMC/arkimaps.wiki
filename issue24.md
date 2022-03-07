@@ -16,13 +16,10 @@ vg6d_transform --output-variable-list=B13205 snow_ls_conv.grib snow_total.grib
  * se il comando funziona, il risultato è un grib1 con `indicatorOfParameter` locale nonstandard 153 (v. B13205 in `/usr/share/libsim/vargrib2bfr.csv`), di ignoto inventore, forse l'area di qualità dell'aria
  * **TODO** la tabella libsim di cui sopra deve essere estesa con i corrispondenti parametri grib2 che si spera esistano nelle tabelle standard WMO
 
+Successivamente si deve decumulare con libsim all'intervallo voluto (i dati di norma sono cumulati dall'inizio del run a n ore) come indicato in https://github.com/ARPA-SIMC/arkimaps/issues/17#issuecomment-749641714
+
 ## ECMWF
 
-Decumulare la total snow con libsim ([#17](/ARPA-SIMC/arkimaps/issues/17)).
+La total snow qui dovrebbe essere già disponibile, quindi nessuna somma di convetti/large scale è richiesta.
 
-**TODO**: comando di libsim
-
-## Entrambi
-
-Ri-cumulare con libsim? Non avevamo appena decumulato?
-
+Ci sono informazioni controverse sul fatto che sia cumulata (1) come in Cosmo dall'inizio del run fino a n ore oppure (2) su intervalli di eguale durata, ma se anche siamo nel caso (2) possiamo applicare lo stesso comando di elaborazione statistica che applicheremmo con Cosmo, si accorgerebbe automaticamente della diversa modalità di cumulazione e farebbe comunque la cosa giusta, (a meno del comportamento di `--comp-full-steps` che è da verificare); se l'intervallo di cumulazione è già quello giusto la procedura è una perdita di tempo ma non dovrebbe generare errori.
