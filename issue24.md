@@ -14,7 +14,7 @@ Come gergo interno SIMC, senza pretesa che sia universale, chiamiamo
 
 ## COSMO
 
-### Calcolo della precipitazioen nevosa totale
+### Calcolo della precipitazione nevosa totale
 
 Se è presente la snow-fall convettiva, sommarla alla large-scale usando libsim. Altrimenti usare direttamente la large scale.
 
@@ -33,7 +33,7 @@ Successivamente si deve decumulare con libsim all'intervallo voluto (i dati di n
 
 ## ECMWF
 
-### Calcolo della precipitazioen nevosa totale
+### Calcolo della precipitazione nevosa totale
 
 La total snow qui dovrebbe essere già disponibile, quindi nessuna somma di convettiva/large scale è richiesta.
 
